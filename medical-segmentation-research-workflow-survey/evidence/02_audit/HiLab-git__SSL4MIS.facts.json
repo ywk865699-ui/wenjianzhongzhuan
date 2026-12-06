@@ -1,0 +1,239 @@
+{
+  "repo": "HiLab-git/SSL4MIS",
+  "url": "https://github.com/HiLab-git/SSL4MIS",
+  "slug": "HiLab-git__SSL4MIS",
+  "acquired_at": "2026-12-06T22:35:37+08:00",
+  "method": "local path",
+  "local_path": "E:/workbuddy干的坏事/缓存/sr/HiLab-git_SSL4MIS",
+  "commit": "06df6047a59aba9988ced8331998b5957ecb356b",
+  "commit_date": "2025-06-06T21:37:08-07:00",
+  "branch": "master",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 88,
+    "dir_count": 10,
+    "total_kb": 819.3,
+    "top_level": [
+      ".DS_Store",
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "code",
+      "data",
+      "environment.yml"
+    ],
+    "loc_total": 17985,
+    "loc_by_ext": {
+      ".py": 16810,
+      ".yml": 419,
+      ".md": 372,
+      ".txt": 336,
+      ".sh": 36,
+      ".yaml": 12
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "code/config.py",
+      "kind": "script"
+    },
+    {
+      "path": "code/test_2D_fully.py",
+      "kind": "script"
+    },
+    {
+      "path": "code/test_3D.py",
+      "kind": "script"
+    },
+    {
+      "path": "code/test_3D_util.py",
+      "kind": "script"
+    },
+    {
+      "path": "code/test_acdc_unet_semi_seg.sh",
+      "kind": "script"
+    },
+    {
+      "path": "code/test_brats2019_semi_seg.sh",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "environment.yml"
+    ],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "code/test_2D_fully.py",
+      "code/test_3D.py",
+      "code/test_3D_util.py",
+      "code/test_urpc.py",
+      "code/test_urpc_util.py"
+    ],
+    "count": 5,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "code/test_2D_fully.py",
+        "line": 51,
+        "snippet": "net.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "code/test_2D_fully.py",
+        "line": 97,
+        "snippet": "net.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "code/test_3D.py",
+        "line": 32,
+        "snippet": "net.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "code/test_urpc.py",
+        "line": 37,
+        "snippet": "net.eval()"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "code/networks/vision_transformer.py",
+        "line": 59,
+        "snippet": "pretrained_dict = torch.load(pretrained_path, map_location=device)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "code/test_2D_fully.py",
+        "line": 95,
+        "snippet": "net.load_state_dict(torch.load(save_mode_path))"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "code/test_3D.py",
+        "line": 30,
+        "snippet": "net.load_state_dict(torch.load(save_mode_path))"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "code/test_urpc.py",
+        "line": 35,
+        "snippet": "net.load_state_dict(torch.load(save_mode_path))"
+      }
+    ],
+    "scanned_files": 80,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2025-06-06|Merge pull request #100 from touchsky-real/master"
+  ],
+  "key_files": [
+    "README.md",
+    "code/config.py",
+    "code/test_2D_fully.py",
+    "code/test_3D.py",
+    "code/test_3D_util.py",
+    "code/test_acdc_unet_semi_seg.sh",
+    "code/test_brats2019_semi_seg.sh",
+    "environment.yml",
+    "LICENSE",
+    "code/networks/neural_network.py",
+    "code/networks/swin_transformer_unet_skip_expand_decoder_sys.py",
+    "code/networks/nnunet.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "code/config.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "code/test_2D_fully.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "code/test_3D.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "code/test_3D_util.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "code/test_acdc_unet_semi_seg.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "code/test_brats2019_semi_seg.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "code/networks/neural_network.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "code/networks/swin_transformer_unet_skip_expand_decoder_sys.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "code/networks/nnunet.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "environment.yml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "code/test_2D_fully.py",
+      "why": "测试样例"
+    }
+  ]
+}

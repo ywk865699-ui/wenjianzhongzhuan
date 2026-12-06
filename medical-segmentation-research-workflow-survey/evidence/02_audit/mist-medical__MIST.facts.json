@@ -1,0 +1,315 @@
+{
+  "repo": "mist-medical/MIST",
+  "url": "https://github.com/mist-medical/MIST",
+  "slug": "mist-medical__MIST",
+  "acquired_at": "2026-12-06T22:35:38+08:00",
+  "method": "local path",
+  "local_path": "E:/workbuddy干的坏事/缓存/sr/mist-medical_MIST",
+  "commit": "d7e1681a01617e2112724e26cc7d445f54feaeb1",
+  "commit_date": "2026-12-05T10:56:43-08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 306,
+    "dir_count": 58,
+    "total_kb": 2176.7,
+    "top_level": [
+      ".dockerignore",
+      ".git-blame-ignore-revs",
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".readthedocs.yaml",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "coverage.svg",
+      "docs",
+      "examples",
+      "mist",
+      "mkdocs.yml",
+      "pyproject.toml",
+      "pytest.ini",
+      "setup.py",
+      "tests"
+    ],
+    "loc_total": 55639,
+    "loc_by_ext": {
+      ".py": 50994,
+      ".md": 3984,
+      ".yml": 439,
+      ".toml": 114,
+      ".txt": 53,
+      ".yaml": 48,
+      ".ini": 7
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "mist/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "setup.py",
+      "docs/requirements.txt"
+    ],
+    "python": [
+      "click",
+      "ghp-import",
+      "jinja2",
+      "markdown",
+      "markdown-include",
+      "markupsafe",
+      "mergedeep",
+      "mkdocs",
+      "mkdocs-get-deps",
+      "monai",
+      "numpy",
+      "packaging",
+      "pandas",
+      "pathspec",
+      "platformdirs",
+      "pymdown-extensions",
+      "python-dateutil",
+      "pyyaml",
+      "pyyaml-env-tag",
+      "rich",
+      "s own code and\n    # missed this transitive runtime requirement; a real `pip install\n    # mist-medical` + swinunetr forward pass fails without it.",
+      "s swinunetr-* architectures) lazily\n    # imports einops at forward-pass time via monai",
+      "scikit-image",
+      "scikit-learn",
+      "scipy",
+      "simpleitk",
+      "tensorboard",
+      "torch",
+      "tzdata",
+      "watchdog"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "mist/training/precision_test.py",
+      "tests/__init__.py",
+      "tests/analyze_data/helpers.py",
+      "tests/analyze_data/test_analyzer.py",
+      "tests/analyze_data/test_analyzer_utils.py",
+      "tests/analyze_data/test_ct_stats.py",
+      "tests/analyze_data/__init__.py",
+      "tests/cli/test_analyze_entrypoint.py",
+      "tests/cli/test_args.py",
+      "tests/cli/test_average_weights_entrypoint.py",
+      "tests/cli/test_convert_csv_entrypoint.py",
+      "tests/cli/test_convert_msd_entrypoint.py",
+      "tests/cli/test_ensemble_entrypoint.py",
+      "tests/cli/test_evaluation_entrypoint.py",
+      "tests/cli/test_finalize_entrypoint.py",
+      "tests/cli/test_inference_entrypoint.py",
+      "tests/cli/test_postprocess_entrypoint.py",
+      "tests/cli/test_preprocess_entrypoint.py",
+      "tests/cli/test_rank_entrypoint.py",
+      "tests/cli/test_run_all_entrypoint.py",
+      "tests/cli/test_train_entrypoint.py",
+      "tests/cli/__init__.py",
+      "tests/compat/generate_fixtures.py",
+      "tests/compat/test_inference_compat.py",
+      "tests/compat/__init__.py"
+    ],
+    "count": 124,
+    "ci": [
+      ".github/workflows/compat-fixtures.yml",
+      ".github/workflows/docker-hub-readme.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/lint.yml",
+      ".github/workflows/python-publish.yml",
+      ".github/workflows/test.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "mist/inference/inference_runners.py",
+        "line": 238,
+        "snippet": "model.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "mist/inference/inference_utils.py",
+        "line": 381,
+        "snippet": "models.append(model.to(device).eval())"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "mist/training/trainers/base_trainer.py",
+        "line": 1223,
+        "snippet": "state[\"model\"].eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tests/inference/test_inference_runners.py",
+        "line": 148,
+        "snippet": "\"\"\"Minimal model stub with eval() and to() methods.\"\"\""
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "tests/training/test_base_trainer.py",
+        "line": 460,
+        "snippet": "restored = pickle.loads(blob)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "mist/models/model_loader.py",
+        "line": 35,
+        "snippet": "state_dicts = [torch.load(p, weights_only=True, map_location=\"cpu\") for p in weights_paths]"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "mist/models/model_loader.py",
+        "line": 257,
+        "snippet": "source_sd = _unwrap_checkpoint(torch.load(weights_path, weights_only=True, map_location=\"cpu\"))"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "mist/models/model_loader.py",
+        "line": 413,
+        "snippet": "state_dict = torch.load(weights_path, weights_only=True, map_location=\"cpu\")"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "mist/training/trainers/base_trainer.py",
+        "line": 952,
+        "snippet": "checkpoint = torch.load(path, weights_only=False, map_location=\"cpu\")"
+      }
+    ],
+    "scanned_files": 297,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-05|CI: run the Docker publish only after a release from this repository"
+  ],
+  "key_files": [
+    "README.md",
+    "mist/__init__.py",
+    "tests/__init__.py",
+    "pyproject.toml",
+    "setup.py",
+    "docs/requirements.txt",
+    "LICENSE",
+    "tests/training/test_base_trainer.py",
+    "mist/training/trainers/base_trainer.py",
+    "tests/analyze_data/test_analyzer.py",
+    "mist/analyze_data/analyzer.py",
+    "tests/data_loading/test_generic_loader.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "mist/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/training/test_base_trainer.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "mist/training/trainers/base_trainer.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/analyze_data/test_analyzer.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "mist/training/precision_test.py",
+      "why": "测试样例"
+    }
+  ]
+}

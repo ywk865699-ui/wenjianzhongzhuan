@@ -1,0 +1,120 @@
+{
+  "repo": "google-deepmind/science-skills",
+  "url": "https://github.com/google-deepmind/science-skills",
+  "slug": "google-deepmind__science-skills",
+  "acquired_at": "2026-12-06T22:35:39+08:00",
+  "method": "local path",
+  "local_path": "E:/workbuddy干的坏事/缓存/sr/google-deepmind_science-skills",
+  "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+  "commit_date": "2026-11-10T18:45:29Z",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 240,
+    "dir_count": 122,
+    "total_kb": 3414.7,
+    "top_level": [
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "SKILL_LICENSES.md",
+      "plugin.json",
+      "skills"
+    ],
+    "loc_total": 81937,
+    "loc_by_ext": {
+      ".txt": 38340,
+      ".py": 26437,
+      ".md": 16384,
+      ".json": 734,
+      ".toml": 42
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    }
+  ],
+  "deps": {
+    "files": [],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "skills/predictingthepast/scripts/run_inference.py",
+        "line": 140,
+        "snippet": "checkpoint = pickle.load(f)"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "skills/uv/SKILL.md",
+        "line": 39,
+        "snippet": "-   **Unix/macOS**: `curl -LsSf https://astral.sh/uv/install.sh | sh`"
+      }
+    ],
+    "scanned_files": 182,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-11-10|Science Skills v1.4.0"
+  ],
+  "key_files": [
+    "README.md",
+    "LICENSE",
+    "skills/alphagenome_variant_impact_score/scripts/alphagenome_atlas_avi.py",
+    "skills/alphagenome_single_variant_analysis/scripts/visualize_variant_effects.py",
+    "skills/alphagenome_atlas_website_links/scripts/alphagenome_atlas_links.py",
+    "skills/ncbi_sequence_fetch/scripts/ncbi_fetch.py",
+    "skills/reactome_database/scripts/reactome_analysis.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "skills/alphagenome_variant_impact_score/scripts/alphagenome_atlas_avi.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skills/alphagenome_single_variant_analysis/scripts/visualize_variant_effects.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skills/alphagenome_atlas_website_links/scripts/alphagenome_atlas_links.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    }
+  ]
+}

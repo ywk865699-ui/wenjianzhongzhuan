@@ -1,0 +1,73 @@
+{
+ "supplement_at": "2026-12-06T22:35-22:50+08:00",
+ "trigger": "后台克隆任务 z2w7Nj 实际跑完（25m04s, exit 0），首轮误判 7/8 失败",
+ "cloned_ok": [
+  "brycewang-stanford/lit-review-agent-tools (73 files, 12055 loc, commit 792c9714ec)",
+  "google-deepmind/science-skills (240 files, 81937 loc, commit 370f8f33e5)",
+  "HiLab-git/SSL4MIS master (88 files, 17985 loc, commit 06df6047a5)",
+  "HiLab-git/SSL4MIS cross_val_dev (43 files, commit a18871784d)",
+  "mist-medical/MIST (306 files, 55639 loc, commit d7e1681a01)"
+ ],
+ "cloned_failed": {
+  "yifangao112/Camyla": "schannel: server closed abruptly",
+  "KalarisLabs/research-agent-skills": "Connection timed out after 300047 ms",
+  "K-Dense-AI/scientific-agent-skills": "early EOF / invalid index-pack",
+  "ResearAI/DeepScientist": "early EOF / invalid index-pack"
+ },
+ "new_E3": [
+  {
+   "claim": "SSL4MIS 旧 add_ API 在 torch 2.5.1 下报错",
+   "verdict": "CONTRADICTED by 实测",
+   "env": "D:/anaconda/111/envs/torch311, torch 2.5.1+cu121",
+   "result": "仅 UserWarning(deprecated)，不报错，数值正确；新 API add_(tensor, alpha=) 亦可用",
+   "impact": "首轮报告该判断错误，已在 03 报告 7.5 节标注修正"
+  }
+ ],
+ "new_E2": [
+  {
+   "project": "SSL4MIS",
+   "finding": "train_*.py 实为 23 个（首轮记 19）；README 声明 12 方法（首轮记 11）"
+  },
+  {
+   "project": "SSL4MIS",
+   "finding": "2D/3D 配对：8 方法双实现；Deep Co-Training/CCT/Cross Teaching 仅 2D"
+  },
+  {
+   "project": "SSL4MIS",
+   "finding": "cross_val_dev 分支用 --labeled_ratio（1/ratio 比例语义，数据集无关），master 用 --labeled_num（例数硬编码映射表，数据集绑定）"
+  },
+  {
+   "project": "SSL4MIS",
+   "finding": "cross_val_dev 修掉 elif \"Prostate\" 恒真 bug，但旧 add_ API 仍在 4 个文件"
+  },
+  {
+   "project": "SSL4MIS",
+   "finding": "cross_val_dev 的 5 折用 KFold(shuffle=False) + sorted(listdir)，划分非随机，可能引入顺序偏差"
+  },
+  {
+   "project": "SSL4MIS",
+   "finding": "facts.json tests.present=true 是误判——5 个 test_*.py 是推理脚本非单元测试"
+  },
+  {
+   "project": "MIST",
+   "finding": "3D-only 是硬断言：7 处 len(...)!=3 检查（4 个模型文件 + sliding_window + evaluation + surface_dice）"
+  },
+  {
+   "project": "MIST",
+   "finding": "本地全仓库 grep 半监督关键词 = 0 命中（306 文件，覆盖 py/md/yaml/yml）"
+  },
+  {
+   "project": "MIST",
+   "finding": "facts.json tests.present=true 且为真单元测试（与 SSL4MIS 形成对比）；risk_hits=9 全为 net.eval() 误报"
+  },
+  {
+   "project": "science-skills",
+   "finding": "skill 实为 40 个（首轮记 39）；本地 grep medical image/segmentation/pytorch 仅 1 处噪声命中（蛋白质序列注释比喻）"
+  },
+  {
+   "project": "science-skills",
+   "finding": "literature_search_openalex 是 SKILL.md + 10 个 references 字段字典（works/topics/sources/taxonomy 等），无 scripts；带 license 告知义务"
+  }
+ ],
+ "methodology_lesson": "首轮在后台任务未完成时读状态，把\"进行中\"误判为\"失败\"。以后跑克隆必须等 TaskOutput 确认 completed 再下结论。GitHub MCP 更稳的结论只对了一半——克隆本身可用，只是慢（8 个 25 分钟）。"
+}
