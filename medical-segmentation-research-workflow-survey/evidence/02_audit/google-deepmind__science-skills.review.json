@@ -1,0 +1,48 @@
+{
+  "repo": "google-deepmind/science-skills",
+  "commit": "HEAD@2026-11-10 (pushed_at 2026-11-10T00:00:00Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents（克隆超时，降级为入口级审查）",
+  "files_read": [
+    {"path": "skills/", "lines": "dir-listing(39项)", "why": "清点 skill 全集，判断领域匹配度"},
+    {"path": "LICENSE", "lines": "size-11358", "why": "许可证（API 报 Apache-2.0，11358 字节符合 Apache-2.0 全文长度）"},
+    {"path": "SKILL_LICENSES.md", "lines": "size-3931", "why": "各 skill 单独许可说明"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "DeepMind 官方科学技能包，工程质量可靠",
+      "verdict": "Confirmed",
+      "evidence": ["LICENSE:size-11358", "SKILL_LICENSES.md:size-3931", "skills/:dir-listing(39项)"],
+      "note": "Apache-2.0、3722 star、最后推送 2026-11-10。有 SKILL_LICENSES.md 逐 skill 标注许可，plugin.json 规范。品牌与许可都干净。"
+    },
+    {
+      "id": "C2",
+      "claim": "与医学图像分割研究相关",
+      "verdict": "Contradicted",
+      "evidence": ["skills/:dir-listing(39项)"],
+      "note": "决定性反证。39 个 skill 全部是生物信息学/结构生物学/药物发现数据库与工具：alphafold_database_fetch_and_analyze、alphagenome_*（3 个）、chembl_database、clinical_trials_database、clinvar_database、dbsnp_database、encode_ccres_database、ensembl_database、foldseek_structural_search、gnomad_database、gtex_database、human_protein_atlas_database、interpro_database、jaspar_database、ncbi_sequence_fetch、openfda_database、opentargets_database、pdb_database、protein_sequence_msa、protein_sequence_similarity_search、pubchem_database、quickgo_database、reactome_database、string_database、ucsc_conservation_and_tfbs、unibind_database、uniprot_database、pymol、predictingthepast。零个与医学影像、图像分割、深度学习视觉相关。这是『高 star + 顶级机构 ≠ 需求匹配』的典型反例。"
+    },
+    {
+      "id": "C3",
+      "claim": "提供文献检索能力",
+      "verdict": "Partial",
+      "evidence": ["skills/:dir-listing(39项)"],
+      "note": "有 4 个文献检索 skill：literature_search_arxiv、literature_search_biorxiv、literature_search_europepmc、literature_search_openalex。但我们已有 openalex-search + paperseek，且本仓无去重层、无 OA 全文兜底、无引用核验。biorxiv/europepmc 是我们没有的两个源，属边际补充。"
+    },
+    {
+      "id": "C4",
+      "claim": "提供论文深度分析 / 机制拆解 / 源码审查 / 创新生成 / 反向审查",
+      "verdict": "Absent",
+      "searched": "skills/ 39 项清单",
+      "note": "无任何论文分析、机制拆解、代码分析、假设生成、同行评审类 skill。唯一相关的是 workflow_skill_creator（创建 skill 的 skill）与 uv（包管理）。M1/M2/M3/M4/M5 全部不满足。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [],
+  "unverified": [
+    "未克隆整仓，无 commit SHA",
+    "39 个 skill 只读目录清单，未读任何 SKILL.md 正文——无法评估单个 skill 的实现质量",
+    "README.md(4 KB)、CONTRIBUTING.md 未读",
+    "未运行任何代码，无 E3"
+  ]
+}

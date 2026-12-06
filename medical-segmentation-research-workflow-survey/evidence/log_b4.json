@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-06T21:57:43+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "code analysis agent stars:>=10 archived:false",
+      "at": "2026-12-06T21:57:43+08:00",
+      "status": 200,
+      "total_count": 241,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "paper to code reproduction stars:>=10 archived:false",
+      "at": "2026-12-06T21:57:43+08:00",
+      "status": 200,
+      "total_count": 3,
+      "returned": 3,
+      "taken": 3
+    },
+    {
+      "query": "model summary tensor shape stars:>=10 archived:false",
+      "at": "2026-12-06T21:57:43+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "code understanding LLM repository stars:>=10 archived:false",
+      "at": "2026-12-06T21:57:43+08:00",
+      "status": 200,
+      "total_count": 10,
+      "returned": 10,
+      "taken": 10
+    }
+  ],
+  "total_candidates": 33,
+  "added_this_run": 33,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "repo": "HiLab-git/SSL4MIS",
+  "commit": "HEAD@2025-06-07 (pushed_at 2025-06-07T04:37:09Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents + search_code（克隆超时，降级为入口级+关键文件审查）",
+  "files_read": [
+    {"path": "LICENSE", "lines": "size-1062", "why": "许可证确认（API 报 MIT）"},
+    {"path": "code/README.md", "lines": "1-60", "why": "方法清单与 2D/3D 覆盖情况"},
+    {"path": "code/", "lines": "dir-listing(50项)", "why": "代码组织方式：判断模块是否便于拆解复用"},
+    {"path": "code/train_mean_teacher_2D.py", "lines": "1-300(全文)", "why": "核心实现：核实机制边界、标注比例、损失构成、环境 API"},
+    {"path": "code/networks/", "lines": "dir-listing(23项)", "why": "网络库构成：可复用骨干与注意力模块"},
+    {"path": "code/configs/", "lines": "dir-listing(1项)", "why": "核实配置化程度"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "半监督医学图像分割的 Baseline 集合（11 种方法）",
+      "verdict": "Confirmed",
+      "evidence": ["code/README.md:16-30", "code/:dir-listing"],
+      "note": "11 种方法：Mean Teacher、Entropy Minimization(ADVENT)、Deep Adversarial Networks、UA-MT、ICT、URPC、CPS、CCT、Deep Co-Training、Cross Teaching between CNN and Transformer、Regularized Dropout。每种都附原文 PDF 链接。2.7k star、MIT。是本领域事实标准 Baseline 库。"
+    },
+    {
+      "id": "C2",
+      "claim": "模块组织方式便于拆解与复用",
+      "verdict": "Confirmed",
+      "evidence": ["code/:dir-listing", "code/train_mean_teacher_2D.py:1-300"],
+      "note": "对本工作流最有利的一点：每个半监督方法 = 一个独立 train_*.py（12-18 KB），共享 networks/、dataloaders/、utils/。机制可按文件粒度拆解，一个文件内含完整训练策略+损失+一致性约束。2D/3D 为平行文件对（train_mean_teacher_2D.py / train_mean_teacher_3D.py），迁移条件可直接对照。"
+    },
+    {
+      "id": "C3",
+      "claim": "机制边界清晰，可抽出独立模块档案",
+      "verdict": "Confirmed",
+      "evidence": ["code/train_mean_teacher_2D.py:160-200"],
+      "note": "以 Mean Teacher 2D 为例，可抽出 6 个独立机制：① 监督损失 supervised_loss = 0.5*(Dice+CE) ② 一致性损失 consistency_loss = MSE(softmax(out), softmax(ema_out)) ③ 一致性权重 sigmoid rampup（ramps.sigmoid_rampup, 200 步）④ 一致性延迟启用（iter_num<1000 时为 0）⑤ EMA 教师更新（ema_decay=0.99, alpha=min(1-1/(step+1), alpha)）⑥ 噪声注入（clamp(randn*0.1, -0.2, 0.2)）。每条都能定位到具体代码行与数学表达。"
+    },
+    {
+      "id": "C4",
+      "claim": "支持 5%/10%/20% 标注比例分析",
+      "verdict": "Partial",
+      "evidence": ["code/train_mean_teacher_2D.py:55-68", "code/train_mean_teacher_2D.py:118-128"],
+      "note": "标注预算是参数 --labeled_num，但语义是『患者例数』而非百分比：patients_to_slices() 硬编码映射 ACDC {3:68, 7:136, 14:256, 21:396, 28:512, 35:664, 140:1312}、Prostate {2:27, 4:53, 8:120, 12:179, 16:256, 21:312, 42:623}。ACDC 140 例为全集，故 3/7/14/21/28/35 例约对应 2.1%/5%/10%/15%/20%/25%。要做 5%/10%/20% 需自行换算例数，不能直接传百分比。"
+    },
+    {
+      "id": "C5",
+      "claim": "代码质量无缺陷",
+      "verdict": "Contradicted",
+      "evidence": ["code/train_mean_teacher_2D.py:62-68", "code/train_mean_teacher_2D.py:87-89"],
+      "note": "发现两处真实缺陷：① patients_to_slices() 中 'elif \"Prostate\":' 是恒真条件（字符串非空），导致 else 分支永远不可达，非 ACDC/Prostate 数据集会静默拿到 Prostate 映射；② update_ema_variables() 用 ema_param.data.mul_(alpha).add_(1-alpha, param.data)，这是旧版 PyTorch API（新版签名 add_(tensor, alpha=)），在 torch>=1.5 下会报错或行为异常。这类『代码实现与论文描述/现代环境的差异』正是我们模块档案必须记录的字段。"
+    },
+    {
+      "id": "C6",
+      "claim": "可在本机环境直接运行",
+      "verdict": "Contradicted",
+      "evidence": ["code/README.md:4-10", "code/train_mean_teacher_2D.py:160-170"],
+      "note": "README 要求 Python==3.6、PyTorch>=0.4.1、tensorboardX、SimpleITK；代码里 .cuda() 硬编码、import tensorboardX。我们环境是 Python 3.14.6 / torch 2.5.1+cu121，直接跑会失败，需要适配（至少改 .cuda()→device、add_ 签名、tensorboardX→torch.utils.tensorboard）。本次未运行，无 E3。"
+    },
+    {
+      "id": "C7",
+      "claim": "网络库可复用",
+      "verdict": "Confirmed",
+      "evidence": ["code/networks/:dir-listing(23项)"],
+      "note": "23 个网络文件含 UNet(2D/3D)、VNet、VoxResNet、Attention U-Net、nnU-Net、Swin-UNet、EfficientUNet、ENet、PNet、discriminator、attention.py、grid_attention_layer.py、net_factory.py/net_factory_3d.py 工厂。可作为模块池的骨干来源与注意力模块来源。"
+    },
+    {
+      "id": "C8",
+      "claim": "维护活跃",
+      "verdict": "Partial",
+      "evidence": ["code/:dir-listing", "code/configs/:dir-listing"],
+      "note": "最后推送 2025-06-07，距本次调研约 18 个月，刚好压在 N3 门槛（2025-06-01）边缘。code/configs/ 只有 1 个 swin 配置文件，说明配置化程度低、多数超参写死在 argparse。仓库无 tests/、无 pyproject.toml、无 CI。作为『Baseline 事实标准』价值仍在，作为『长期演进的工程底座』风险偏高。"
+    },
+    {
+      "id": "C9",
+      "claim": "3D 覆盖完整",
+      "verdict": "Partial",
+      "evidence": ["code/README.md:16-30", "code/:dir-listing"],
+      "note": "11 种方法中 8 种有 3D 实现（MT/EM/DAN/UAMT/ICT/URPC/CPS/RD），3 种只有 2D（CCT、Deep Co-Training、Cross Teaching CNN-Transformer）。做 3D 研究时这三种方法需自行迁移。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": ".cuda() 硬编码", "file": "code/train_mean_teacher_2D.py:163", "judgement": "仅影响可移植性，不影响本次调研。"},
+    {"pattern": "shutil.copytree('.', snapshot_path+'/code')", "file": "code/train_mean_teacher_2D.py:278-280", "judgement": "训练时把当前目录整份复制到快照目录；磁盘占用需注意（用户磁盘紧张）。"}
+  ],
+  "unverified": [
+    "未克隆整仓，无 commit SHA",
+    "11 个方法中只读了 train_mean_teacher_2D.py 全文；其余 10 个方法（2D/3D 共 19 个文件）未读",
+    "code/networks/ 23 个文件仅看清单，未读实现；net_factory.py 未读（无法确认模型注册方式）",
+    "code/dataloaders/、code/utils/（losses/metrics/ramps）、code/augmentations/ 未读",
+    "data/ 目录未读（数据集组织方式未核实）",
+    "未运行任何代码，无 E3"
+  ]
+}

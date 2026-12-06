@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-06T21:53:55+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "\"research agent\" literature review paper analysis stars:>=5 archived:false",
+      "at": "2026-12-06T21:53:55+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "hypothesis generation scientific discovery agent stars:>=5 archived:false",
+      "at": "2026-12-06T21:53:55+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "AI scientist automated research workflow stars:>=5 archived:false",
+      "at": "2026-12-06T21:53:55+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "paper reading agent code analysis repository stars:>=5 archived:false",
+      "at": "2026-12-06T21:53:55+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    }
+  ],
+  "total_candidates": 3,
+  "added_this_run": 3,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-06T21:58:19+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "research knowledge graph papers stars:>=10 archived:false",
+      "at": "2026-12-06T21:58:19+08:00",
+      "status": 200,
+      "total_count": 8,
+      "returned": 8,
+      "taken": 8
+    },
+    {
+      "query": "module library deep learning reuse stars:>=10 archived:false",
+      "at": "2026-12-06T21:58:19+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "knowledge base research notes agent stars:>=10 archived:false",
+      "at": "2026-12-06T21:58:19+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "experiment tracking baseline management stars:>=10 archived:false",
+      "at": "2026-12-06T21:58:19+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    }
+  ],
+  "total_candidates": 10,
+  "added_this_run": 10,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}

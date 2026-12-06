@@ -1,0 +1,73 @@
+{
+  "repo": "mist-medical/MIST",
+  "commit": "HEAD@2026-12-05 (pushed_at 2026-12-05T18:57:22Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents + search_code（克隆超时，降级为入口级审查）",
+  "files_read": [
+    {"path": "README.md", "lines": "1-200", "why": "定位、架构清单、损失清单、命令、版本演进"},
+    {"path": "mist/", "lines": "dir-listing(15项)", "why": "工程模块构成"},
+    {"path": "LICENSE", "lines": "size-11343", "why": "许可证（API 报 Apache-2.0，11343 字节符合 Apache-2.0 全文长度）"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "3D 医学图像分割端到端工程框架",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:1-20", "mist/:dir-listing"],
+      "note": "15 个模块：analyze_data / preprocessing / data_loading / models / loss_functions / training / evaluation / inference / postprocessing / metrics / conversion_tools / cli / utils。覆盖 raw NIfTI → 训练 → 评估 → 推理 → 后处理全流程。Apache-2.0、57 star、有 arXiv 论文 2407.21343。"
+    },
+    {
+      "id": "C2",
+      "claim": "含半监督机制",
+      "verdict": "Absent",
+      "searched": "code search repo:mist-medical/MIST 'semi-supervised' OR 'pseudo-label' OR 'consistency loss' OR 'unlabeled' → 0 命中",
+      "note": "决定性反证。全仓库 0 命中半监督关键词。README 的损失清单为 8 种全监督损失（dice / dice_ce / cldice / bl / gsl / hdos / volumetric_sddl / vessel_sddl），架构清单为 8 类（nnU-Net 系 / ResEnc / MedNeXt / SwinUNETR-V2 / Primus / PrimusV2 / FMG-Net / W-Net）。MIST 是纯全监督 3D 框架，半监督机制需自行添加。"
+    },
+    {
+      "id": "C3",
+      "claim": "维护活跃、工程质量高",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:120-135", "README.md:1-10"],
+      "note": "最后推送 2026-12-05（调研前一天）。2026-11 发布 MIST 3.0（移除 NVIDIA DALI、自研 loader、H100 上 LiTS 13s/epoch vs DALI 67s）；2026-10 发布 2.3.0 首个稳定版；2024/2025 连续两年 BraTS 成人胶质瘤挑战赛第 3 名。有 coverage.svg、pytest.ini、tests/、.pre-commit-config.yaml、mkdocs 文档站、GitHub Actions。工程成熟度是全部候选中最高的。"
+    },
+    {
+      "id": "C4",
+      "claim": "可在无 GPU / 无 Docker 环境运行",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:20-24", "README.md:36-60"],
+      "note": "README 明确：pip install mist-medical；CPU 与 NVIDIA GPU 均可；'CPU training and inference — the full pipeline, mist_train included, runs on any machine, including Macs and laptops without an NVIDIA GPU'；Docker 可选。有 Colab 端到端 demo。这对用户（磁盘紧张、需 CPU 可跑）友好。未实际运行验证，无 E3。"
+    },
+    {
+      "id": "C5",
+      "claim": "提供 Baseline 所需的实验管理能力",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:44-70", "mist/:dir-listing"],
+      "note": "默认五折交叉验证（支持自定义 fold）、自动配置（target spacing/归一化/前景裁剪由数据分析决定，patch size/batch size/精度由首次训练按 GPU 规划）、多 GPU DDP、滑动窗口推理、TTA、多模型集成（STAPLE/多数投票/概率平均）、形态学后处理、BraTS 式排名。12 个 CLI 命令覆盖 analyze→preprocess→train→finalize→predict→ensemble→evaluate→postprocess→rank。"
+    },
+    {
+      "id": "C6",
+      "claim": "有 2D 支持",
+      "verdict": "Absent",
+      "searched": "README.md 架构清单与定位段落",
+      "note": "定位明确为 3D（'end-to-end framework for 3D medical image segmentation'），架构均面向 3D 体数据。我们的 2D 主线（ACDC 2D 切片）需用 SSL4MIS 的 2D 实现，不能靠 MIST。"
+    },
+    {
+      "id": "C7",
+      "claim": "损失函数可作为模块池来源",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:28-40"],
+      "note": "8 种损失含 5 种复合型边界/距离损失（clDice、Boundary Loss、Generalized Surface Loss、HDOS、SDDL），且 composite loss 支持 alpha 调度（constant/linear/cosine）。边界优化机制与我们的『边界优化机制』分类直接对应，可作为模块池的损失类来源。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "Dockerfile 存在", "file": "Dockerfile:size-3002", "judgement": "Docker 为可选项，非强制。"}
+  ],
+  "unverified": [
+    "未克隆整仓，无 commit SHA、无完整目录树",
+    "mist/ 下 15 个模块仅看目录清单，未读任何实现文件——无法确认 loss_functions/ 与 models/ 的具体类结构",
+    "tests/ 未读（无法确认测试覆盖与是否通过）",
+    "pyproject.toml 未读（依赖清单未核实）",
+    "CHANGELOG.md（23 KB）未读",
+    "未运行 pip install 或任何 CLI，无 E3"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "repo": "yifangao112/Camyla",
+  "commit": "HEAD@2026-04-14 (pushed_at 2026-04-14T05:12:14Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents（克隆超时失败，降级为入口级+关键文件审查；未取整仓结构、未取 commit SHA）",
+  "files_read": [
+    {"path": "README.md", "lines": "1-330", "why": "提取可判定主张：定位、阶段、依赖、限制"},
+    {"path": "skills/agents/challenge_discovery.md", "lines": "1-45", "why": "M4 研究问题发现：核实是否硬编码排除方向"},
+    {"path": "skills/agents/research_proposal_generation.md", "lines": "1-160", "why": "M4 创新生成：核实机制粒度与框架硬约束"},
+    {"path": "skills/agents/proposal_duplicate_check.md", "lines": "1-45", "why": "M4 创新性排查：核实查重范围是内部还是全文学术库"},
+    {"path": "skills/agents/assessment_agent.md", "lines": "1-40", "why": "M5 评估：核实是否有模块化/互补性判据"},
+    {"path": "skills/review/", "lines": "dir-listing", "why": "M5 反向审查：核实审查对象与实现形态"},
+    {"path": "skills/frameworks/", "lines": "dir-listing", "why": "S1 Baseline 可替换性：核实支持几种框架"},
+    {"path": "camyla/treesearch/journal2report.py", "lines": "1-29", "why": "M2/M3：核实报告生成是否有确定性逻辑"},
+    {"path": "camyla/treesearch/", "lines": "dir-listing", "why": "核实核心模块规模与构成"},
+    {"path": "camyla/infrastructure/literature/", "lines": "dir-listing", "why": "S3 文献检索实现核实"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "医学图像分割的自主科研流水线：dataset in, paper out（检索文献→提出假设→跑实验→写论文）",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:1-30", "camyla/treesearch/:dir-listing", "skills/agents/research_proposal_generation.md:1-20"],
+      "note": "有 arXiv 论文 2604.10696、CamylaBench 31 数据集、40 篇自动生成论文、Apache-2.0。定位与本课题组领域完全重合，是候选中唯一『医学分割 + 科研流水线』项目。"
+    },
+    {
+      "id": "C2",
+      "claim": "能发现研究问题并生成创新提案",
+      "verdict": "Confirmed",
+      "evidence": ["skills/agents/challenge_discovery.md:1-45", "skills/agents/research_proposal_generation.md:1-160"],
+      "note": "链路真实存在：challenge_discovery → challenge_consolidation → core_theme_generation → research_proposal_generation → assessment_agent → proposal_duplicate_check。"
+    },
+    {
+      "id": "C3",
+      "claim": "创新生成适用于半监督医学图像分割",
+      "verdict": "Contradicted",
+      "evidence": ["skills/agents/challenge_discovery.md:28-40", "skills/agents/research_proposal_generation.md:73-90"],
+      "note": "决定性反证。challenge_discovery.md 明确写 STRICTLY AVOID: Unsupervised learning, self-supervised learning, semi-supervised learning; Training techniques, optimization methods, loss functions，并要求 ONLY extract challenges related to NETWORK ARCHITECTURE under SUPERVISED LEARNING。research_proposal_generation.md 的 Hard constraints 写死 CANNOT propose: Custom loss functions or any loss modifications; Changes to the training loop, optimizer type, or learning rate schedule; Self-supervised, contrastive, GAN-based, or non-standard supervised training paradigms。全仓库 code search 0 命中 semi-supervised/annotation ratio/labeled ratio/few-shot。结论：Camyla 从设计上只做全监督网络架构创新，半监督核心机制（一致性约束/伪标签筛选/对比学习/熵最小化/损失重加权）全部被硬编码排除。"
+    },
+    {
+      "id": "C4",
+      "claim": "对创新方案做创新性排查（是否已有相似论文）",
+      "verdict": "Partial",
+      "evidence": ["skills/agents/proposal_duplicate_check.md:1-45"],
+      "note": "proposal_duplicate_check 的输入是 {existing_proposals}，即本轮已生成的提案列表，判重维度为 Same Core Insight / Same Key Modules / Same Problem Framing。属『内部去重』，不是『检索全文学术库判断是否已被发表』。不能回答我们 M4 要求的『是否已有相似论文』。"
+    },
+    {
+      "id": "C5",
+      "claim": "对创新方案做独立反向审查（模块是否真互补/梯度冲突/能否消融）",
+      "verdict": "Partial",
+      "evidence": ["skills/agents/assessment_agent.md:1-40", "skills/review/:dir-listing"],
+      "note": "assessment_agent.md 有模块化评分维度（命名质量/功能独立性/架构集成度），但它是给 LLM 的打分提示词，无机制级判据。skills/review/ 只有 neurips_review_form.md + 4 个百字节级 system prompt，审查对象是论文写作质量（投 NeurIPS 格式），不是机制互补性/梯度冲突/消融可行性。M5 只部分满足。"
+    },
+    {
+      "id": "C6",
+      "claim": "模块拆解达到独立机制级别",
+      "verdict": "Partial",
+      "evidence": ["skills/agents/research_proposal_generation.md:20-40", "skills/agents/research_proposal_generation.md:96-125"],
+      "note": "输出 schema 含 modules[].name/description/formulation(LaTeX)/role，要求 2-3 个模块、每个给数学公式与在架构中的角色，粒度已接近『机制』而非『创新点条目』。但：无输入输出张量维度（只有 patch_size 约束）、无关键源码位置、无依赖/互补/冲突关系、无标注比例维度、无 2D/3D 适配记录。距离我们 M3 的模块档案要求有明显缺口。"
+    },
+    {
+      "id": "C7",
+      "claim": "源码级模块审查 / 论文-代码对照",
+      "verdict": "Absent",
+      "searched": "camyla/treesearch/ 目录清单 + journal2report.py 全文 + code search 'def ' in innovation_generator.py（0 命中，疑为未索引）",
+      "note": "Camyla 的定位是『自己生成代码跑实验』（OpenHands coder），不是『审查别人的论文源码、提取机制、判断可迁移性』。treesearch 下 openhands_coder.py/openhands_log_analyzer.py 是写代码与读日志，不是网络结构解析。无 PyTorch 结构遍历、无 shape 推断、无模块依赖分析。M2 不满足。"
+    },
+    {
+      "id": "C8",
+      "claim": "可替换 Baseline 框架",
+      "verdict": "Partial",
+      "evidence": ["README.md:290-296", "skills/frameworks/:dir-listing"],
+      "note": "README 明写 'The baseline stage currently uses CamylaNet trainers. Swapping in another baseline framework requires a corresponding skill under skills/frameworks/'。实际 skills/frameworks/ 只有 camylanet 一个实现 + loader.py。换成 SSL4MIS/MIST 需自写 framework skill。"
+    },
+    {
+      "id": "C9",
+      "claim": "研究状态保存",
+      "verdict": "Confirmed",
+      "evidence": ["camyla/treesearch/journal.py:size-27886", "camyla/treesearch/utils/tree_export.py:size-20142", "camyla/treesearch/utils/serialize.py:size-2137"],
+      "note": "有 journal.py（28 KB）+ tree_export.py（20 KB）+ serialize.py + checkpoint.pkl 断点续跑（README --resume_from_checkpoint）。QWBE 搜索树可导出。S2 研究状态追踪有真实实现，但绑定 QWBE 实验树语义，不是『论文/模块/方案』状态机。"
+    },
+    {
+      "id": "C10",
+      "claim": "多源文献检索",
+      "verdict": "Confirmed",
+      "evidence": ["camyla/infrastructure/literature/multi_source_search.py:size-20222", "camyla/infrastructure/literature/arxiv_client.py:size-8426", "camyla/infrastructure/literature/openalex_client.py:size-6635", "camyla/infrastructure/literature/pubmed_client.py:size-12607"],
+      "note": "4 个 client + 多源聚合器，真实实现。与我们已有 openalex-search/paperseek 能力重叠，无明显优势。"
+    },
+    {
+      "id": "C11",
+      "claim": "在本机（Windows/无 Docker/无 GPU）可执行",
+      "verdict": "Contradicted",
+      "evidence": ["README.md:104-112", "README.md:296-300"],
+      "note": "README 要求 Python 3.10+、GPU 必需（'GPU is required for actually running the segmentation experiments'）、OpenHands 在本地 Python env 执行代码、需多个付费 LLM API Key（OpenRouter/DashScope/MiniMax/OpenAI 之一）+ 可选 S2/NCBI key。命中 N1（核心能力强制付费 Key）与 N4（审查阶段不需 GPU，但运行需 GPU）。本次调研未运行（需付费 Key + GPU + 数小时/天），无 E3。"
+    },
+    {
+      "id": "C12",
+      "claim": "模块命名规范可借鉴",
+      "verdict": "Confirmed",
+      "evidence": ["skills/agents/research_proposal_generation.md:22-30", "skills/agents/research_proposal_generation.md:126-155", "skills/agents/assessment_agent.md:20-32"],
+      "note": "有明确且可复用的反 AI 味命名规则：禁止 'Novel [Theme] Module'/'Adaptive [Theme] Layer'，要求功能描述式命名；标题格式 '{CoreMethodName}: {Concept} for {Task}'；禁止罗列技术、禁止 Manifold/Topology 等抽象数学词、任务名不得过于泛化。这套规则可直接移植到我们的模块池与论文命名。"
+    },
+    {
+      "id": "C13",
+      "claim": "负面约束可注入",
+      "verdict": "Confirmed",
+      "evidence": ["skills/agents/research_proposal_generation.md:93-95"],
+      "note": "{negative_constraints} 是外部注入的模板变量，说明排除清单不是写死的——理论上可改写为『允许半监督/一致性/损失函数』。这是 C3 缺陷的潜在改造入口，但需改动 prompt 与 CamylaNet 框架能力（框架本身只允许改网络架构）。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "OpenHands 在本地 Python env 执行生成代码", "file": "README.md:296-300", "judgement": "真实风险：自动生成并执行代码。本次未运行，不评估。"},
+    {"pattern": "需付费 LLM API Key", "file": "README.md:104-112", "judgement": "命中 N1 排除项（核心能力强制付费 Key）。"}
+  ],
+  "unverified": [
+    "未克隆整仓（克隆超时），无 commit SHA、无完整目录树、无行数统计",
+    "innovation_generator.py（206 KB）、proposal_diagnostic.py（79 KB）、parallel_agent.py（147 KB）、agent_manager.py（142 KB）均未读正文——code search 对其 0 命中，无法确认内部是否有确定性机制分析逻辑",
+    "camyla/paper_agent/、camyla/baseline/、camyla/tools/、camyla/utils/ 未读",
+    "未运行任何代码，无 E3",
+    "arXiv 2604.10696 论文未读（本次仅采信 README 转述，属 E1）"
+  ]
+}

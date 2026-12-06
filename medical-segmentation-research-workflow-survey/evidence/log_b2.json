@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T21:55:30+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "semi-supervised medical image segmentation stars:>=10 archived:false",
+      "at": "2026-12-06T21:55:30+08:00",
+      "status": 200,
+      "total_count": 68,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "medical image segmentation framework stars:>=10 archived:false",
+      "at": "2026-12-06T21:55:30+08:00",
+      "status": 200,
+      "total_count": 28,
+      "returned": 20,
+      "taken": 18
+    },
+    {
+      "query": "research agent skills stars:>=10 archived:false",
+      "at": "2026-12-06T21:55:30+08:00",
+      "status": 200,
+      "total_count": 456,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "scientific agent skills stars:>=10 archived:false",
+      "at": "2026-12-06T21:55:30+08:00",
+      "status": 200,
+      "total_count": 47,
+      "returned": 20,
+      "taken": 18
+    },
+    {
+      "query": "pytorch model architecture analysis stars:>=10 archived:false",
+      "at": "2026-12-06T21:55:30+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    }
+  ],
+  "total_candidates": 77,
+  "added_this_run": 77,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}

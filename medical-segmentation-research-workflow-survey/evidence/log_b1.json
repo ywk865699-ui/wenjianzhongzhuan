@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T21:54:29+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "research agent stars:>=10 archived:false",
+      "at": "2026-12-06T21:54:29+08:00",
+      "status": 200,
+      "total_count": 2068,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "literature review agent stars:>=10 archived:false",
+      "at": "2026-12-06T21:54:29+08:00",
+      "status": 200,
+      "total_count": 35,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "hypothesis generation stars:>=10 archived:false",
+      "at": "2026-12-06T21:54:29+08:00",
+      "status": 200,
+      "total_count": 24,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "AI scientist stars:>=10 archived:false",
+      "at": "2026-12-06T21:54:29+08:00",
+      "status": 200,
+      "total_count": 142,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "paper analysis agent stars:>=10 archived:false",
+      "at": "2026-12-06T21:54:29+08:00",
+      "status": 200,
+      "total_count": 19,
+      "returned": 19,
+      "taken": 17
+    }
+  ],
+  "total_candidates": 97,
+  "added_this_run": 97,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}

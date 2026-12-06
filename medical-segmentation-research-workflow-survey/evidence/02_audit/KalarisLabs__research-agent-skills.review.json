@@ -1,0 +1,124 @@
+{
+  "repo": "KalarisLabs/research-agent-skills",
+  "commit": "HEAD@2026-12-03 (pushed_at 2026-12-03T15:45:59Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents + search_code（克隆损坏，降级为入口级+关键文件审查）",
+  "files_read": [
+    {"path": "LICENSE", "lines": "1-25", "why": "许可证从文件确认（API 报 NOASSERTION 不准）"},
+    {"path": "skills/", "lines": "dir-listing(约250项)", "why": "清点 skill 全集，判断与需求交集"},
+    {"path": "skills/hypothesis-generation/SKILL.md", "lines": "1-160", "why": "M4/M5：核实假设生成方法论与禁止项"},
+    {"path": "skills/hypothesis-generation/scripts/", "lines": "dir-listing(8项)", "why": "核实是否有确定性实现"},
+    {"path": "skills/research-knowledge-graph/SKILL.md", "lines": "1-70", "why": "M3：核实知识图谱的节点/边类型是否含模块"},
+    {"path": "skills/research-knowledge-graph/scripts/", "lines": "dir-listing(1项)", "why": "核实实现"},
+    {"path": "skills/paper-card/SKILL.md", "lines": "1-75", "why": "M1：核实论文结构化分析与校验机制"},
+    {"path": "skills/paper-card/scripts/", "lines": "dir-listing(1项)", "why": "核实实现"},
+    {"path": "skills/scientific-critical-thinking/", "lines": "dir-listing", "why": "M5：核实是否有 scripts"},
+    {"path": "skills/peer-review/", "lines": "dir-listing", "why": "M5：核实是否有 scripts"},
+    {"path": "skills/ara-rigor-reviewer/", "lines": "dir-listing", "why": "M5：核实是否有 scripts"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "MIT 许可，可自由复用与改造",
+      "verdict": "Confirmed",
+      "evidence": ["LICENSE:1-25"],
+      "note": "LICENSE 文件正文为 MIT License, Copyright (c) 2026 Kalaris Labs。GitHub API 返回 NOASSERTION 不可信，以文件为准。附注：部分 skill 改编自第三方 MIT 项目，见 THIRD_PARTY_NOTICES.md 与 LICENSES/，复用时需保留声明。"
+    },
+    {
+      "id": "C2",
+      "claim": "约 250 个 skill，覆盖文献综述/假设生成/批判性思维/同行评审/实验设计/引用核验",
+      "verdict": "Confirmed",
+      "evidence": ["skills/:dir-listing"],
+      "note": "目录清点确认约 250 个 skill 目录，含 literature-review、hypothesis-generation、scientific-critical-thinking、peer-review、ara-rigor-reviewer、experimental-design、citation-verification、research-knowledge-graph、paper-card、systematic-review-prisma 等，与我们需求有实质交集。"
+    },
+    {
+      "id": "C3",
+      "claim": "hypothesis-generation 具备真实确定性实现，而非仅提示词",
+      "verdict": "Confirmed",
+      "evidence": ["skills/hypothesis-generation/scripts/:dir-listing(8项)", "skills/hypothesis-generation/SKILL.md:95-115"],
+      "note": "8 个脚本：validate_hypothesis_schema.py(39 KB)、check_falsification_controls.py(18 KB)、audit_evidence_ledger.py(12 KB)、generate_preregistration_scaffold.py(15 KB)、_common.py(15 KB)、validate_prediction_matrix.py(10 KB)、check_operationalization.py(8 KB)、lint_causal_claims.py(8 KB)。SKILL.md 声明全部 CLI 为 bounded/dependency-free/local/deterministic/non-scoring，退出码 0/1/2 有定义。这是本次调研中『假设生成』方向最实的实现。"
+    },
+    {
+      "id": "C4",
+      "claim": "hypothesis-generation 的方法论适用于我们的算法创新研究",
+      "verdict": "Partial",
+      "evidence": ["skills/hypothesis-generation/SKILL.md:20-60", "skills/hypothesis-generation/SKILL.md:95-115"],
+      "note": "方法论是生物医学/临床研究范式：PICO/PECO、causal estimand、IRB/REC、preregistration、SPIRIT/CONSORT、negative control、collider bias。校验对象是『假设-预测-证伪-操作化』链条，不校验『模块组合-张量维度-梯度冲突-消融实验』。对算法研究是范式错配。但其中三个机制可跨范式移植：① lint_causal_claims.py 的声明语言 lint（禁把关联写成因果）② audit_evidence_ledger.py 的证据台账审计 ③ 强制『先独立生成 rival 再让 AI 扩展』以对抗锚定。"
+    },
+    {
+      "id": "C5",
+      "claim": "hypothesis-generation 会自动给假设打分排序",
+      "verdict": "Contradicted",
+      "evidence": ["skills/hypothesis-generation/SKILL.md:34-42"],
+      "note": "SKILL.md 明确写 Never: automatically score, rank, select, accept, or reject scientific hypotheses，并把脚本定义为 non-scoring。这是有意的设计取向（判断权留给人）。对我们是双刃剑：符合『不许 AI 替用户决定』，但意味着它不提供『创新性评分』能力。"
+    },
+    {
+      "id": "C6",
+      "claim": "research-knowledge-graph 能支撑模块级知识库",
+      "verdict": "Partial",
+      "evidence": ["skills/research-knowledge-graph/SKILL.md:20-40", "skills/research-knowledge-graph/scripts/build_graph.py:size-13384"],
+      "note": "有真实实现（13 KB 零依赖构建脚本，支持 .bib/CSL-JSON 输入、OpenAlex 增强、输出 graph.json/graphml/csv/Obsidian vault）。但 schema 是引文网络：Node type ∈ {paper, author, venue, topic}，Edge type ∈ {authored_by, published_in, about, cites}。没有『模块』节点，没有依赖/互补/冲突边。满足『论文档案层』，不满足『模块专题层』。可作为我们知识库论文层的现成底座。"
+    },
+    {
+      "id": "C7",
+      "claim": "paper-card 能做可核验的论文结构化分析",
+      "verdict": "Confirmed",
+      "evidence": ["skills/paper-card/SKILL.md:1-75", "skills/paper-card/scripts/check_card.py:size-13984"],
+      "note": "本次调研中 M1 最强的实现。14 KB 校验脚本，逐条 claim 判定 7 种状态：verified / no-evidence / page-missing / quote-not-found / number-not-found / unsupported-number / bad-derivation；要求每条 claim 带 page + 逐字 quote + numbers；区分 derived_numbers（自己算的）vs 论文原值；支持生成 review-packet 交独立第二模型/人审，再合并裁决（accepted 需 verified 且 supported）。SKILL.md 给出实测数据：二审在约 1/3 初稿中发现错误。直接可改造为我们的论文档案 schema。"
+    },
+    {
+      "id": "C8",
+      "claim": "paper-card 能做机制级拆解（模块/张量维度/源码位置）",
+      "verdict": "Absent",
+      "searched": "skills/paper-card/SKILL.md 全文 + scripts 清单",
+      "note": "schema 字段为 paper/title/claims[].kind/claim/evidence[].page/quote/numbers/derived_numbers。kind 面向『result』类事实声明，无 module/mechanism/tensor_shape/code_location 字段。它抓『数字编造、引文错页、张冠李戴』，不抓『这个模块机制是什么、张量怎么流』。M1 的证据层满足，机制层不满足。"
+    },
+    {
+      "id": "C9",
+      "claim": "scientific-critical-thinking / peer-review / ara-rigor-reviewer 提供可执行的方案反向审查",
+      "verdict": "Partial",
+      "evidence": ["skills/scientific-critical-thinking/:dir-listing", "skills/peer-review/:dir-listing", "skills/ara-rigor-reviewer/:dir-listing"],
+      "note": "三者均无 scripts/（scientific-critical-thinking 仅 SKILL.md 11.5 KB + references；ara-rigor-reviewer 仅 SKILL.md 18.6 KB + references；peer-review 有 SKILL.md 14 KB + assets + references + scripts 目录但未展开核实）。属提示词级方法论，E1/E2 边界：读到文件结构=确认无实现，但未逐行读 references 内容。M5 只能提供检查清单素材，不能提供自动审查。"
+    },
+    {
+      "id": "C10",
+      "claim": "含源码级网络结构分析能力（分析他人 PyTorch 代码、提取机制、推断张量维度）",
+      "verdict": "Absent",
+      "searched": "code search repo:KalarisLabs/research-agent-skills 'tensor shape' OR 'architecture analysis' OR 'code review' OR 'model summary' → 0 命中；code search path:skills filename:SKILL.md 'pytorch' 'module' → 22 命中，全部为训练/部署类",
+      "note": "决定性反证。22 个 PyTorch 相关命中全是训练与部署：pytorch-fsdp2、pytorch-lightning(-distributed)、deepspeed、huggingface-accelerate、quantizing-models-bitsandbytes、hqq/gptq/awq-quantization、grpo/miles/openrlhf/slime/verl/torchforge-rl-training、model-pruning、knowledge-distillation、moe-training、transformer-lens-interpretability、nnsight-remote-interpretability、pyvene-interventions、torch-geometric、optimize-for-gpu。没有任何一个是『分析别人的网络结构、提取独立机制、判断可迁移性』。可解释性三件套（transformer-lens/nnsight/pyvene）做的是激活干预，不是机制拆解。M2 完全不满足。"
+    },
+    {
+      "id": "C11",
+      "claim": "与 K-Dense-AI/scientific-agent-skills 是两套独立能力",
+      "verdict": "Contradicted",
+      "evidence": ["skills/:dir-listing", "skills/hypothesis-generation/SKILL.md:size-15239", "README.md:license-note"],
+      "note": "K-Dense-AI/scientific-agent-skills（59.7k star, MIT）的 175 个 skill 与本仓 250 个高度重合，hypothesis-generation/scientific-critical-thinking/peer-review/experimental-design/paper-lookup/pyzotero/pydicom/pathml/deepchem 等目录名完全一致；hypothesis-generation 的 SKILL.md 分别为 15239 与 16622 字节（同源不同版本）。KalarisLabs LICENSE 亦自述 'Portions of the skills in skills/ are adapted from third-party MIT-licensed projects'。结论：技能包生态存在同源扩散，不能把两个包当两份独立能力计。"
+    },
+    {
+      "id": "C12",
+      "claim": "可在本机（Windows/无 Docker/标准库）执行",
+      "verdict": "Partial",
+      "evidence": ["skills/hypothesis-generation/SKILL.md:6", "skills/paper-card/SKILL.md:6", "skills/research-knowledge-graph/SKILL.md:6"],
+      "note": "三个关键 skill 的 compatibility 字段均声明纯标准库：hypothesis-generation 'Python 3.11+ standard library... require no network, credentials, models'；paper-card 'Python 3.9+ standard library'（但需 page-marked Markdown 输入，依赖 paper-corpus-rag 的 paper_convert.py）；research-knowledge-graph 'Python 3.9+ standard library'。未实际运行验证，无 E3。仓库根有 uv.lock(279 KB)、install.ps1/install.sh、pyproject.toml，CLI 依赖 uv。"
+    },
+    {
+      "id": "C13",
+      "claim": "覆盖医学图像分割",
+      "verdict": "Absent",
+      "searched": "skills/ 目录清单 250 项",
+      "note": "医学影像相关仅 pydicom、pathml、histolab、imaging-data-commons、bids、pacsomatic、omero-integration、segment-anything-model，均为数据格式/病理/影像数据获取，无半监督分割、无 2D/3D 分割网络、无标注预算分析。S4/S5 不满足。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "install.ps1 / install.sh 修改用户环境", "file": "install.ps1:size-5801, install.sh:size-5016", "judgement": "未运行，不评估。"},
+    {"pattern": "uv.lock 279 KB 依赖面", "file": "uv.lock:size-278971", "judgement": "CLI 部分依赖 uv；核心 skill 脚本声明为纯标准库。"}
+  ],
+  "unverified": [
+    "未克隆整仓（克隆损坏），无 commit SHA、无完整目录树",
+    "skills/ 下 250 个 skill 仅读 4 个（hypothesis-generation、research-knowledge-graph、paper-card、ara-rigor-reviewer 结构），其余 246 个未读",
+    "peer-review/scripts/ 目录存在但未展开核实是否含实现",
+    "evals/、benchmarks/、tests/、src/、cli/、catalog/、security/、web/ 均未读——无法判断其评测是否真实运行过",
+    "hypothesis-generation/references/（10 个文件）与 assets/ 未读",
+    "未运行任何脚本，无 E3"
+  ]
+}

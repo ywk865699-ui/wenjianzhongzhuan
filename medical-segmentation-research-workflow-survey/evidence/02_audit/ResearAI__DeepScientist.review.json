@@ -1,0 +1,85 @@
+{
+  "repo": "ResearAI/DeepScientist",
+  "commit": "HEAD@2026-06-28 (pushed_at 2026-06-28T06:28:00Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents（克隆超时，降级为入口级审查）",
+  "files_read": [
+    {"path": "README.md", "lines": "size-26168(未读正文)", "why": "仅登记存在"},
+    {"path": "src/", "lines": "dir-listing(5项)", "why": "判断实现形态：是否提示词驱动"},
+    {"path": "src/deepscientist/", "lines": "dir-listing(48项)", "why": "核心模块构成"},
+    {"path": "src/skills/", "lines": "dir-listing(22项)", "why": "阶段划分：判断流水线定位"},
+    {"path": "src/skills/baseline/SKILL.md", "lines": "1-200", "why": "S1 Baseline 管理：核实方法论深度"},
+    {"path": "src/skills/baseline/", "lines": "dir-listing(2项)", "why": "核实是否有 scripts"},
+    {"path": "src/skills/idea/", "lines": "dir-listing(2项)", "why": "M4：核实是否有 scripts"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "自主科研流水线（idea → baseline → experiment → write）",
+      "verdict": "Confirmed",
+      "evidence": ["src/skills/:dir-listing(22项)", "src/deepscientist/:dir-listing(48项)"],
+      "note": "22 个阶段型 skill：intake-audit / scout / idea / baseline / experiment / analysis-campaign / optimize / decision / paper-outline / write / review / rebuttal / finalize / references / figure-polish / paper-plot / nature-* 等。48 个核心模块含 cli.py(26 KB)、doctor.py(38 KB)、evidence_packets.py(22 KB)、latex_runtime.py(25 KB)、annotations.py(14 KB)、arxiv_library.py(12 KB)、web_search.py、memory/、quest/、team/、artifact/、gitops/、mcp/、daemon/、tui/、ui/。Apache-2.0、3430 star。"
+    },
+    {
+      "id": "C2",
+      "claim": "Baseline 管理方法论（我们 S1 需求）",
+      "verdict": "Confirmed",
+      "evidence": ["src/skills/baseline/SKILL.md:1-200"],
+      "note": "本次调研中 S1 最强的方法论，且完全出乎意料。核心设计：① metric_contract.json 作为唯一权威比较契约（task/dataset/split/评估路径/required metric ids/metric directions/source commit/known deviations）② 五级验证结论 verified_match / verified_close / verified_diverged / trusted_with_caveats / broken ③ 六类阻塞分类 missing_source / missing_metric_contract / environment_infeasible / command_unknown / run_failed / verification_failed ④ comparator-first not reproduction-first（最轻可信比较器优先）⑤ 五条路线 attach / import / verify-local-existing / reproduce / repair ⑥ 四级验收目标 comparison_ready / paper_repro_ready / registry_publishable / blocked / waived ⑦ 明确禁止 'Do not accept metrics that are fabricated, copied from the paper, or not traceable to real outputs'。这套规范可直接改造为我们的 Baseline 库 schema。"
+    },
+    {
+      "id": "C3",
+      "claim": "Baseline 管理有可执行实现",
+      "verdict": "Contradicted",
+      "evidence": ["src/skills/baseline/:dir-listing(2项)", "src/skills/baseline/SKILL.md:110-125"],
+      "note": "baseline/ 只有 SKILL.md(18.9 KB) + references/，无 scripts/。SKILL.md 依赖 artifact.confirm_baseline(...)、artifact.waive_baseline(...)、artifact.overwrite_baseline(...)、artifact.git(...)、bash_exec(...) 等 DeepScientist 自有工具链，且明写 'Do not use native shell_command / command_execution in this skill'。方法论可抽取，实现不可直接搬。"
+    },
+    {
+      "id": "C4",
+      "claim": "创新/假设生成有确定性机制分析实现",
+      "verdict": "Contradicted",
+      "evidence": ["src/skills/idea/:dir-listing(2项)", "src/skills/idea/SKILL.md:size-72977"],
+      "note": "idea/ 只有 SKILL.md(73 KB) + references/，无 scripts/。73 KB 提示词说明它是提示词工程而非代码实现。未见机制互补/冲突分析、张量维度推断、相似工作检索的实现。M4 仅有提示词，无实现。"
+    },
+    {
+      "id": "C5",
+      "claim": "定位与本次需求一致",
+      "verdict": "Contradicted",
+      "evidence": ["src/skills/:dir-listing(22项)"],
+      "note": "阶段链为 intake-audit→scout→idea→baseline→experiment→optimize→analysis-campaign→write→review→rebuttal→finalize，含 experiment/optimize/analysis-campaign，即『自动跑实验 + 自动写论文 + 自动回复审稿』为核心目标。命中 N5 排除项（把自动训练/自动实验/自动写论文当核心目标）。按需求只提取 baseline 方法论与证据机制，不整体采用。"
+    },
+    {
+      "id": "C6",
+      "claim": "证据机制可借鉴",
+      "verdict": "Partial",
+      "evidence": ["src/deepscientist/evidence_packets.py:size-22592", "src/deepscientist/annotations.py:size-14485", "src/skills/baseline/SKILL.md:60-80"],
+      "note": "有 evidence_packets.py(22.6 KB) 与 annotations.py(14.5 KB) 两个证据相关模块，但均未读正文，无法判断是否满足我们的证据分级要求。baseline SKILL.md 体现的证据纪律（指标必须可追溯到真实文件/日志/服务响应，禁止从论文抄）值得借鉴。"
+    },
+    {
+      "id": "C7",
+      "claim": "覆盖医学图像分割",
+      "verdict": "Absent",
+      "searched": "src/skills/ 22 项 + src/deepscientist/ 48 项清单",
+      "note": "无任何医学影像、半监督、2D/3D 分割相关模块。通用科研流水线，与我们领域无直接交集。"
+    },
+    {
+      "id": "C8",
+      "claim": "可在 WorkBuddy 本机轻量运行",
+      "verdict": "Contradicted",
+      "evidence": ["uv.lock:size-214400", "package-lock.json:size-61512", "install.sh:size-18035", "src/deepscientist/:dir-listing"],
+      "note": "依赖面大：uv.lock 214 KB + package-lock.json 61.5 KB（Node 侧）+ install.sh 18 KB。含 daemon/、tui/、ui/、cloud/、mcp/、connector/、weixin_support.py、qq_profiles.py、kimi_cli_compat.py、codex_cli_compat.py 等多平台多端适配。是完整产品而非轻量库。最后推送 2026-06-28（距今约 5.5 个月）。未运行，无 E3。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "bash_exec(...) 执行任意 shell", "file": "src/skills/baseline/SKILL.md:110-118", "judgement": "设计上要求所有 shell 走自有 bash_exec；本次未运行。"},
+    {"pattern": "install.sh 18 KB 安装脚本", "file": "install.sh:size-18035", "judgement": "未读未运行，不评估。"}
+  ],
+  "unverified": [
+    "未克隆整仓，无 commit SHA",
+    "src/skills/ 22 个 skill 只读了 baseline/SKILL.md 全文；idea/SKILL.md(73 KB) 仅看尺寸未读正文；其余 20 个未读",
+    "src/deepscientist/ 48 个模块仅看清单，未读任何实现（含 evidence_packets.py、annotations.py、memory/、quest/、artifact/）",
+    "README.md(26 KB)、README_ZH.md(25 KB)、AGENTS.md(15 KB)、CLAUDE.md(9 KB) 均未读",
+    "tests/ 未读",
+    "未运行任何代码，无 E3"
+  ]
+}

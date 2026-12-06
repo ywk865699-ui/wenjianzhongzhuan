@@ -1,0 +1,75 @@
+{
+  "repo": "brycewang-stanford/lit-review-agent-tools",
+  "commit": "HEAD@2026-11-30 (pushed_at 2026-11-30T15:09:56Z, 未克隆，SHA 未取)",
+  "audit_method": "GitHub MCP get_file_contents（克隆超时，降级为入口级审查）",
+  "files_read": [
+    {"path": "skills/literature-review-tools/SKILL.md", "lines": "1-180", "why": "三种模式、脚本清单、工作流、目录定位"},
+    {"path": "skills/literature-review-tools/scripts/", "lines": "dir-listing(6项)", "why": "核实实现"},
+    {"path": "skills/literature-review-tools/recipes/", "lines": "dir-listing(2项)", "why": "声明式工作流"},
+    {"path": "LICENSE", "lines": "size-7048", "why": "许可证（API 报 CC0-1.0）"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "文献综述工具的选型目录 + 一键安装运行器",
+      "verdict": "Confirmed",
+      "evidence": ["skills/literature-review-tools/SKILL.md:1-30", "skills/literature-review-tools/scripts/:dir-listing(6项)"],
+      "note": "自我定位为『Recommend AND run open-source AI tools』，含 70+ 项目目录（catalog.md）、litrun.py 启动器（21 KB，装到 ~/.lit-review-tools/ 独立 venv）、recipes.json/workflows.json 声明式配方。三种模式：Look up（直接查）/ Recommend（选型）/ Run（安装运行）。"
+    },
+    {
+      "id": "C2",
+      "claim": "提供多源去重检索",
+      "verdict": "Confirmed",
+      "evidence": ["skills/literature-review-tools/SKILL.md:30-45", "skills/literature-review-tools/scripts/fetch_papers.py:size-21369"],
+      "note": "fetch_papers.py（21 KB，纯标准库、无需 API Key）一次查 6 个索引（openalex/crossref/semanticscholar/pubmed/europepmc/arxiv），按 DOI 去重，输出 results.json（含每源计数与失败源错误）+ 每篇一个 .txt。"
+    },
+    {
+      "id": "C3",
+      "claim": "提供 OA 全文获取，且能区分『拿不到』与『DOI 不存在』",
+      "verdict": "Confirmed",
+      "evidence": ["skills/literature-review-tools/SKILL.md:37-48", "skills/literature-review-tools/scripts/resolve_oa.py:size-13643"],
+      "note": "resolve_oa.py（13 KB）走 Unpaywall → OpenAlex → Europe PMC → arXiv → CORE 五级，写 oa_report.json 逐 DOI 记录解析结果，『including the ones that stayed closed, and separating those from DOIs Crossref has never registered (usually an invented citation)』。SKILL.md 给实测数字：47 篇语料零密钥回收 33 篇全文。明确声明不绕过付费墙。这是我们现有链路（nature-downloader / global-biblio-base-yan）缺少的『失败原因分类 + 伪造引用识别』能力。"
+    },
+    {
+      "id": "C4",
+      "claim": "与我们已有的文献检索能力互补而非重复",
+      "verdict": "Partial",
+      "evidence": ["skills/literature-review-tools/SKILL.md:30-60"],
+      "note": "重复部分：多源检索、DOI 解析、arXiv/OpenAlex/PubMed 单源抓取（我们已有 openalex-search + paperseek）。互补部分：① 五级 OA 全文兜底 + 失败分类 ② 伪造引用识别（Crossref 未注册 DOI）③ 六源 DOI 去重（我们 paperseek 是逐源查，无统一去重层）④ 工具选型目录（70+ 项目，可作为我们后续选型的索引）。结论：只需吸收 resolve_oa.py 与去重层，不必整体采用。"
+    },
+    {
+      "id": "C5",
+      "claim": "提供论文深度分析 / 机制拆解 / 源码审查能力",
+      "verdict": "Absent",
+      "searched": "skills/ 目录清单（仅 1 个 skill）+ SKILL.md 全文",
+      "note": "仓库只有 1 个 skill（literature-review-tools），定位是文献检索与工具选型。其目录里推荐的 PaperQA2/MinerU/ASReview 等是外部项目，不是本仓实现。无论文机制拆解、无源码分析、无模块池、无创新生成。M1/M2/M3/M4/M5 均不满足。"
+    },
+    {
+      "id": "C6",
+      "claim": "可在无 Docker / 无付费 Key 环境运行",
+      "verdict": "Confirmed",
+      "evidence": ["skills/literature-review-tools/SKILL.md:33-48"],
+      "note": "两个核心脚本声明为 standard-library only、no venv/no pip/no API key。其余工具（mineru/marker/docling/paper-qa/asreview）需 litrun.py 装独立 venv，marker/docling 会拉 PyTorch（SKILL.md 提示首次安装较重）。未实际运行，无 E3。"
+    },
+    {
+      "id": "C7",
+      "claim": "维护活跃",
+      "verdict": "Confirmed",
+      "evidence": ["README.md:size-24258", "CHANGELOG.md:size-12645", "STAGES.md:size-19194", "ROADMAP.md:size-20805", "HEALTH.md:size-10106"],
+      "note": "最后推送 2026-11-30。有 CHANGELOG(12.6 KB)、ROADMAP(20.8 KB)、HEALTH.md(10.1 KB)、STAGES.md(19.2 KB)、PICKS.md、docs/、contributing.md。文档体系完整，说明在持续维护。"
+    }
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "litrun.py 向 ~/.lit-review-tools/ 安装并写入 .env（含 API Key）", "file": "skills/literature-review-tools/SKILL.md:50-62", "judgement": "写用户主目录 + 存密钥。本次未运行。若采用需先审 litrun.py 全文。"},
+    {"pattern": "litrun.py ui 克隆仓库并启动 web 服务", "file": "skills/literature-review-tools/SKILL.md:66-70", "judgement": "长驻服务，与我们需求无关，不采用。"}
+  ],
+  "unverified": [
+    "未克隆整仓，无 commit SHA",
+    "6 个脚本仅看尺寸与 SKILL.md 描述，未读任何实现正文——无法确认 fetch_papers.py 的去重逻辑与 resolve_oa.py 的五级回退实现细节",
+    "reference/catalog.md（70+ 项目目录）未读——这是有价值的选型索引，未核实其内容准确性",
+    "recipes.json / workflows.json 未读",
+    "scripts/build.py、refresh_metadata.py、validate.py（仓库根，非 skill 内）未读",
+    "未运行任何脚本，无 E3"
+  ]
+}

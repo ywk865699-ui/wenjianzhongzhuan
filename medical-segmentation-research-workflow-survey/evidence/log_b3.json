@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T21:56:22+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "awesome research agents stars:>=10 archived:false",
+      "at": "2026-12-06T21:56:22+08:00",
+      "status": 200,
+      "total_count": 98,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "awesome scientific agents stars:>=10 archived:false",
+      "at": "2026-12-06T21:56:22+08:00",
+      "status": 200,
+      "total_count": 13,
+      "returned": 13,
+      "taken": 11
+    },
+    {
+      "query": "novelty assessment research idea stars:>=10 archived:false",
+      "at": "2026-12-06T21:56:22+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "code review agent pytorch stars:>=10 archived:false",
+      "at": "2026-12-06T21:56:22+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "peer review agent paper stars:>=10 archived:false",
+      "at": "2026-12-06T21:56:22+08:00",
+      "status": 200,
+      "total_count": 5,
+      "returned": 5,
+      "taken": 5
+    }
+  ],
+  "total_candidates": 36,
+  "added_this_run": 36,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}
